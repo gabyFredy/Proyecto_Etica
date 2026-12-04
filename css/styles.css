@@ -1,0 +1,122 @@
+:root {
+  --primario: #1e3a8a;
+  --acento: #7c3aed;
+  --ok: #16a34a;
+  --error: #dc2626;
+  --fondo: #f1f5f9;
+  --texto: #0f172a;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: linear-gradient(135deg, #eef2ff, #f8fafc);
+  color: var(--texto);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+.pantalla { display: none; padding: 2rem 1rem; }
+.pantalla.activa { display: block; }
+
+.contenedor { max-width: 780px; margin: 0 auto; }
+.contenedor-juego { max-width: 820px; margin: 0 auto; }
+
+.encabezado h1 { font-size: 2.4rem; color: var(--primario); }
+.subtitulo { color: #475569; font-size: 1.05rem; }
+
+.tarjeta-inicio, .tarjeta-final {
+  background: #fff;
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, .1);
+  margin: 1.5rem 0;
+}
+
+.reglas ul { margin: .5rem 0 1rem 1.4rem; }
+.unidades-preview { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; }
+.unidad-pill {
+  background: #ede9fe; color: var(--acento);
+  padding: .4rem .9rem; border-radius: 999px; font-size: .85rem;
+}
+
+.formulario label { display: block; margin: .6rem 0 .3rem; font-weight: 600; }
+.formulario input[type="text"] {
+  width: 100%; padding: .7rem; border: 1px solid #cbd5e1; border-radius: 10px;
+}
+.checkbox-legal { display: flex; gap: .6rem; margin: 1rem 0; align-items: flex-start; }
+.checkbox-legal a { color: var(--acento); }
+
+.btn-primario {
+  background: var(--primario); color: #fff; border: none;
+  padding: .9rem 1.6rem; border-radius: 12px; font-size: 1rem;
+  cursor: pointer; font-weight: 600; transition: .2s;
+}
+.btn-primario:hover { background: #1d4ed8; transform: translateY(-1px); }
+.btn-secundario {
+  display: inline-block; margin-top: .8rem; padding: .8rem 1.4rem;
+  border: 1px solid #cbd5e1; border-radius: 12px; color: var(--texto);
+  text-decoration: none;
+}
+
+/* Juego */
+.barra-superior {
+  display: flex; justify-content: space-between; align-items: center;
+  background: #fff; padding: 1rem 1.4rem; border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(15,23,42,.06); margin-bottom: 1rem;
+}
+.info-unidad span { font-size: .8rem; color: #64748b; text-transform: uppercase; letter-spacing: .05em; }
+.info-unidad h2 { font-size: 1.2rem; color: var(--primario); }
+.puntaje { font-size: 1rem; }
+.puntaje strong { color: var(--acento); font-size: 1.5rem; }
+
+.barra-progreso {
+  height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden;
+  margin-bottom: 1.2rem;
+}
+.progreso-fill { height: 100%; background: linear-gradient(90deg, var(--primario), var(--acento)); transition: width .4s; }
+
+.tarjeta-escenario {
+  background: #fff; padding: 1.5rem; border-radius: 16px;
+  border-left: 6px solid var(--primario); margin-bottom: 1rem;
+  box-shadow: 0 4px 12px rgba(15,23,42,.06);
+}
+.etiqueta-contexto {
+  font-size: .75rem; text-transform: uppercase; letter-spacing: .06em;
+  color: var(--acento); font-weight: 700; margin-bottom: .4rem;
+}
+.escenario-texto { font-size: 1.05rem; }
+
+.opciones { display: grid; gap: .7rem; margin-bottom: 1rem; }
+.opcion {
+  text-align: left; padding: 1rem 1.2rem; border-radius: 12px;
+  border: 2px solid #e2e8f0; background: #fff; cursor: pointer;
+  font-size: .98rem; transition: .15s;
+}
+.opcion:hover:not(:disabled) { border-color: var(--acento); background: #faf5ff; }
+.opcion:disabled { cursor: default; opacity: .85; }
+.opcion.correcta { border-color: var(--ok); background: #f0fdf4; }
+.opcion.incorrecta { border-color: var(--error); background: #fef2f2; }
+
+.retroalimentacion {
+  display: none; background: #fff; padding: 1.4rem; border-radius: 16px;
+  border-left: 6px solid var(--acento); box-shadow: 0 4px 12px rgba(15,23,42,.06);
+}
+.retroalimentacion.visible { display: block; }
+.retro-legal { color: #475569; font-size: .9rem; margin-top: .6rem; font-style: italic; }
+#btn-siguiente { margin-top: 1rem; }
+
+/* Final */
+.resultado-final { font-size: 1.2rem; margin: 1rem 0; }
+.puntaje-grande { font-size: 3rem; font-weight: 800; color: var(--acento); }
+.desglose { margin: 1rem 0; display: grid; gap: .5rem; }
+.desglose-item { background: #f8fafc; padding: .6rem .9rem; border-radius: 10px; }
+
+.footer { text-align: center; margin-top: 2rem; font-size: .85rem; color: #64748b; }
+.footer a { color: var(--acento); }
+
+@media (max-width: 600px) {
+  .barra-superior { flex-direction: column; gap: .5rem; align-items: flex-start; }
+  .encabezado h1 { font-size: 1.8rem; }
+}

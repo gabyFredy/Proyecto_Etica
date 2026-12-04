@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ÉticaTIC Quest — Juego Educativo</title>
+  <meta name="description" content="Juego educativo sobre ética y legislación en TIC (Unidades I-IV)">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚖️</text></svg>">
+</head>
+<body>
+  <!-- PANTALLA DE INICIO -->
+  <section id="pantalla-inicio" class="pantalla activa">
+    <div class="contenedor">
+      <header class="encabezado">
+        <h1>⚖️ ÉticaTIC Quest</h1>
+        <p class="subtitulo">Juego educativo de Ética y Legislación en Tecnologías de la Información</p>
+        <p class="institucion">Ingeniería en Tecnologías de la Información e Innovación Digital · 7.º Cuatrimestre</p>
+      </header>
+
+      <div class="tarjeta-inicio">
+        <h2>Bienvenido/a, futuro/a ingeniero/a</h2>
+        <p>Enfrentarás <strong>4 misiones</strong> que ponen a prueba tu criterio ético y jurídico. Cada decisión tiene consecuencias reales en el mundo digital.</p>
+
+        <div class="reglas">
+          <h3>📋 Reglas del juego</h3>
+          <ul>
+            <li>Cada misión corresponde a una unidad del temario.</li>
+            <li>Recibirás <strong>retroalimentación inmediata</strong> con el fundamento legal o ético.</li>
+            <li>Gana <strong>puntos de reputación ética</strong> (0–100).</li>
+            <li>Puedes repetir el juego cuantas veces quieras.</li>
+          </ul>
+        </div>
+
+        <div class="unidades-preview">
+          <div class="unidad-pill">I. Fundamentos de la ética</div>
+          <div class="unidad-pill">II. Datos personales y propiedad</div>
+          <div class="unidad-pill">III. Delitos informáticos</div>
+          <div class="unidad-pill">IV. Aplicaciones de la ética</div>
+        </div>
+
+        <form id="form-inicio" class="formulario">
+          <label for="nombre-jugador">Tu nombre (opcional, solo para personalizar):</label>
+          <input type="text" id="nombre-jugador" maxlength="30" placeholder="Ej. Ana López" autocomplete="off">
+          <div class="checkbox-legal">
+            <input type="checkbox" id="acepto-privacidad" required>
+            <label for="acepto-privacidad">
+              He leído y acepto el <a href="aviso-privacidad.html" target="_blank">Aviso de Privacidad</a> y los términos de uso.
+            </label>
+          </div>
+          <button type="submit" class="btn-primario" id="btn-iniciar">🎮 Iniciar juego</button>
+        </form>
+        <p class="nota-legal">
+          Este juego no recaba datos sensibles. Los datos ingresados se almacenan solo en tu navegador (localStorage).
+        </p>
+      </div>
+
+      <footer class="footer">
+        <p>© 2026 — Proyecto académico · Docente: Mtra. Iris Nayeli Corona Aceves</p>
+        <p>Licencia: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a></p>
+      </footer>
+    </div>
+  </section>
+
+  <!-- PANTALLA DE JUEGO -->
+  <section id="pantalla-juego" class="pantalla">
+    <div class="contenedor-juego">
+      <header class="barra-superior">
+        <div class="info-unidad">
+          <span id="unidad-nombre">Unidad I</span>
+          <h2 id="mision-titulo">Misión 1</h2>
+        </div>
+        <div class="puntaje">
+          <span>Reputación ética:</span>
+          <strong id="puntaje">0</strong> / 100
+        </div>
+      </header>
+
+      <div class="barra-progreso">
+        <div class="progreso-fill" id="progreso-fill" style="width:0%"></div>
+      </div>
+
+      <div class="tarjeta-escenario">
+        <p class="etiqueta-contexto" id="etiqueta-contexto">Situación</p>
+        <p class="escenario-texto" id="escenario-texto"></p>
+      </div>
+
+      <div class="opciones" id="opciones"></div>
+
+      <div class="retroalimentacion" id="retroalimentacion" aria-live="polite">
+        <p id="retro-texto"></p>
+        <p id="retro-legal" class="retro-legal"></p>
+        <button class="btn-primario" id="btn-siguiente">Siguiente ➡️</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANTALLA FINAL -->
+  <section id="pantalla-final" class="pantalla">
+    <div class="contenedor">
+      <div class="tarjeta-final">
+        <h2 id="final-titulo">¡Misión completada!</h2>
+        <p id="final-mensaje"></p>
+        <div class="resultado-final">
+          <span class="puntaje-grande" id="puntaje-final">0</span>
+          <span>/ 100 puntos de reputación ética</span>
+        </div>
+        <div class="desglose" id="desglose"></div>
+        <button class="btn-primario" id="btn-reiniciar">🔁 Jugar de nuevo</button>
+        <a href="index.html" class="btn-secundario">🏠 Volver al inicio</a>
+      </div>
+      <footer class="footer">
+        <p>Licencia CC BY-NC-SA 4.0 · Código fuente disponible</p>
+      </footer>
+    </div>
+  </section>
+
+  <script src="js/preguntas.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
