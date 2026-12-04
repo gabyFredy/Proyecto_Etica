@@ -6,114 +6,387 @@
   <title>ÉticaTIC Quest — Juego Educativo</title>
   <meta name="description" content="Juego educativo sobre ética y legislación en TIC (Unidades I-IV)">
   <link rel="stylesheet" href="css/styles.css">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚖️</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='44' fill='%23df2333' stroke='%2314161a' stroke-width='8'/><path d='M50 22v56M24 38h52M30 38l-8 20h16zM70 38l-8 20h16z' fill='none' stroke='%2314161a' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/></svg>">
 </head>
 <body>
-  <!-- PANTALLA DE INICIO -->
-  <section id="pantalla-inicio" class="pantalla activa">
-    <div class="contenedor">
-      <header class="encabezado">
-        <h1>⚖️ ÉticaTIC Quest</h1>
-        <p class="subtitulo">Juego educativo de Ética y Legislación en Tecnologías de la Información</p>
-        <p class="institucion">Ingeniería en Tecnologías de la Información e Innovación Digital · 7.º Cuatrimestre</p>
-      </header>
+  <!-- FONDO ATMOSFÉRICO CON ANILLOS CONCÉNTRICOS -->
+  <div class="brawl-backdrop" aria-hidden="true">
+    <svg class="brawl-rings brawl-rings--a" viewBox="0 0 600 600" focusable="false">
+      <circle cx="300" cy="300" r="95" />
+      <circle cx="300" cy="300" r="155" />
+      <circle cx="300" cy="300" r="220" />
+      <circle cx="300" cy="300" r="285" />
+    </svg>
+    <svg class="brawl-rings brawl-rings--b" viewBox="0 0 500 500" focusable="false">
+      <circle cx="250" cy="250" r="80" />
+      <circle cx="250" cy="250" r="145" />
+      <circle cx="250" cy="250" r="215" />
+    </svg>
+  </div>
 
-      <div class="tarjeta-inicio">
-        <h2>Bienvenido/a, futuro/a ingeniero/a</h2>
-        <p>Enfrentarás <strong>4 misiones</strong> que ponen a prueba tu criterio ético y jurídico. Cada decisión tiene consecuencias reales en el mundo digital.</p>
-
-        <div class="reglas">
-          <h3>📋 Reglas del juego</h3>
-          <ul>
-            <li>Cada misión corresponde a una unidad del temario.</li>
-            <li>Recibirás <strong>retroalimentación inmediata</strong> con el fundamento legal o ético.</li>
-            <li>Gana <strong>puntos de reputación ética</strong> (0–100).</li>
-            <li>Puedes repetir el juego cuantas veces quieras.</li>
-          </ul>
+  <!-- MARCO PERSISTENTE -->
+  <div class="brawl-shell">
+    <header class="brawl-topbar" role="banner">
+      <div class="brawl-topbar-stripes" aria-hidden="true"></div>
+      <div class="brawl-header-bar">
+        <div class="brawl-emblem-badge" aria-hidden="true">
+          <svg viewBox="0 0 40 40" class="emblem-svg">
+            <polygon points="20,4 35,20 20,36 5,20" fill="none" stroke="currentColor" stroke-width="3.2" />
+            <path d="M20 9v22M10 16h20" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+            <circle cx="20" cy="20" r="4" fill="currentColor" />
+          </svg>
         </div>
-
-        <div class="unidades-preview">
-          <div class="unidad-pill">I. Fundamentos de la ética</div>
-          <div class="unidad-pill">II. Datos personales y propiedad</div>
-          <div class="unidad-pill">III. Delitos informáticos</div>
-          <div class="unidad-pill">IV. Aplicaciones de la ética</div>
-        </div>
-
-        <form id="form-inicio" class="formulario">
-          <label for="nombre-jugador">Tu nombre (opcional, solo para personalizar):</label>
-          <input type="text" id="nombre-jugador" maxlength="30" placeholder="Ej. Ana López" autocomplete="off">
-          <div class="checkbox-legal">
-            <input type="checkbox" id="acepto-privacidad" required>
-            <label for="acepto-privacidad">
-              He leído y acepto el <a href="aviso-privacidad.html" target="_blank">Aviso de Privacidad</a> y los términos de uso.
-            </label>
+        <p class="brawl-header-title" id="brawl-screen-title">SELECCIÓN DE MISIÓN</p>
+        <div class="brawl-header-right">
+          <button type="button" id="btn-top-volver" class="brawl-back-chip" hidden data-desc="Regresa a la pantalla principal (también puedes pulsar Esc).">
+            <span aria-hidden="true">◀</span> MENÚ
+          </button>
+          <div class="brawl-slashes" aria-hidden="true">
+            <span class="slash slash--dark"></span>
+            <span class="slash slash--dark"></span>
+            <span class="slash slash--red"></span>
+            <span class="slash slash--red"></span>
           </div>
-          <button type="submit" class="btn-primario" id="btn-iniciar">🎮 Iniciar juego</button>
-        </form>
-        <p class="nota-legal">
-          Este juego no recaba datos sensibles. Los datos ingresados se almacenan solo en tu navegador (localStorage).
-        </p>
-      </div>
-
-      <footer class="footer">
-        <p>© 2026 — Proyecto académico · Docente: Mtra. Iris Nayeli Corona Aceves</p>
-        <p>Licencia: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a></p>
-      </footer>
-    </div>
-  </section>
-
-  <!-- PANTALLA DE JUEGO -->
-  <section id="pantalla-juego" class="pantalla">
-    <div class="contenedor-juego">
-      <header class="barra-superior">
-        <div class="info-unidad">
-          <span id="unidad-nombre">Unidad I</span>
-          <h2 id="mision-titulo">Misión 1</h2>
         </div>
-        <div class="puntaje">
-          <span>Reputación ética:</span>
-          <strong id="puntaje">0</strong> / 100
+      </div>
+    </header>
+
+    <main class="brawl-stage" id="brawl-stage">
+      <!-- PANTALLA DE INICIO -->
+      <section id="pantalla-inicio" class="pantalla activa" aria-labelledby="titulo-principal">
+        <div class="contenedor">
+          <div class="encabezado brawl-title-plaque">
+            <div class="plaque-kicker">UNIDADES I – IV · RETO ACADÉMICO</div>
+            <h1 id="titulo-principal">
+              <span class="title-icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48">
+                  <path d="M24 6v36M10 15h28M14 15l-6 14h12zM34 15l-6 14h12zM16 42h16" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              ÉticaTIC Quest
+            </h1>
+            <p class="subtitulo">Juego educativo de Ética y Legislación en Tecnologías de la Información</p>
+            <p class="institucion">Ingeniería en Tecnologías de la Información e Innovación Digital · 7.º Cuatrimestre</p>
+          </div>
+
+          <div class="tarjeta-inicio brawl-panel">
+            <div class="panel-banda-roja">
+              <h2>Bienvenido/a, futuro/a ingeniero/a</h2>
+            </div>
+
+            <div class="inicio-grid">
+              <!-- COLUMNA IZQUIERDA: CONTEXTO, REGLAS Y UNIDADES -->
+              <div class="inicio-info">
+                <p class="intro-texto">
+                  Enfrentarás <strong>4 misiones</strong> que ponen a prueba tu criterio ético y jurídico. Cada decisión tiene consecuencias reales en el mundo digital.
+                </p>
+
+                <div class="reglas brawl-rules-box" tabindex="0" data-brawl-nav="inicio" data-desc="Reglas: 4 misiones por unidad, retroalimentación legal inmediata, puntaje de 0 a 100 y reintentos ilimitados.">
+                  <h3>
+                    <svg class="inline-svg" viewBox="0 0 24 24" aria-hidden="true">
+                      <rect x="5" y="3" width="14" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2.2"/>
+                      <path d="M9 8h6M9 12h6M9 16h4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                    </svg>
+                    Reglas del juego
+                  </h3>
+                  <ul>
+                    <li>Cada misión corresponde a una unidad del temario.</li>
+                    <li>Recibirás <strong>retroalimentación inmediata</strong> con el fundamento legal o ético.</li>
+                    <li>Gana <strong>puntos de reputación ética</strong> (0–100).</li>
+                    <li>Puedes repetir el juego cuantas veces quieras.</li>
+                  </ul>
+                </div>
+
+                <div class="unidades-bloque">
+                  <p class="bloque-label">Unidades del temario (explora cada módulo)</p>
+                  <div class="unidades-preview" role="list">
+                    <button type="button" class="unidad-pill brawl-tile brawl-tile--pink" data-brawl-nav="inicio" data-desc="Unidad I: Fundamentos de la ética en TIC, propiedad intelectual en software y ciberacoso.">
+                      <span class="tile-art" aria-hidden="true">
+                        <svg viewBox="0 0 48 48">
+                          <circle cx="24" cy="24" r="14" fill="none" stroke="currentColor" stroke-width="4"/>
+                          <path d="M24 14v20M16 20l8-6 8 6" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                      </span>
+                      <span class="tile-label">I. Fundamentos</span>
+                    </button>
+
+                    <button type="button" class="unidad-pill brawl-tile brawl-tile--amber" data-brawl-nav="inicio" data-desc="Unidad II: Datos personales, derechos ARCO, derecho de autor (LFDA) y propiedad industrial.">
+                      <span class="tile-art" aria-hidden="true">
+                        <svg viewBox="0 0 48 48">
+                          <rect x="12" y="20" width="24" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="4"/>
+                          <path d="M17 20v-5a7 7 0 0 1 14 0v5" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+                        </svg>
+                      </span>
+                      <span class="tile-label">II. Datos y Propiedad</span>
+                    </button>
+
+                    <button type="button" class="unidad-pill brawl-tile brawl-tile--purple" data-brawl-nav="inicio" data-desc="Unidad III: Delitos informáticos (phishing, piratería) y responsabilidad ética en IA.">
+                      <span class="tile-art" aria-hidden="true">
+                        <svg viewBox="0 0 48 48">
+                          <path d="M24 8l14 6v10c0 9-6 14-14 17-8-3-14-8-14-17V14z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+                          <path d="M24 17v8M24 30h.01" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+                        </svg>
+                      </span>
+                      <span class="tile-label">III. Delitos TIC</span>
+                    </button>
+
+                    <button type="button" class="unidad-pill brawl-tile brawl-tile--green" data-brawl-nav="inicio" data-desc="Unidad IV: Aplicaciones en redes sociales, licencias Copyleft y comercio electrónico.">
+                      <span class="tile-art" aria-hidden="true">
+                        <svg viewBox="0 0 48 48">
+                          <circle cx="24" cy="24" r="15" fill="none" stroke="currentColor" stroke-width="3.6"/>
+                          <ellipse cx="24" cy="24" rx="7" ry="15" fill="none" stroke="currentColor" stroke-width="3"/>
+                          <path d="M10 24h28" stroke="currentColor" stroke-width="3"/>
+                        </svg>
+                      </span>
+                      <span class="tile-label">IV. Aplicaciones</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- COLUMNA DERECHA: REGISTRO MULTITAP, OPCIONES Y ACCIÓN -->
+              <div class="inicio-controles">
+                <form id="form-inicio" class="formulario" novalidate>
+                  <div class="campo-nombre-grupo">
+                    <div class="campo-label-row">
+                      <label for="nombre-jugador">Tu nombre (opcional, solo para personalizar):</label>
+                      <button type="button" id="btn-random-name" class="brawl-mini-chip" data-brawl-nav="inicio" data-desc="Genera un nombre aleatorio de perfil para la partida.">
+                        ALEATORIO
+                      </button>
+                    </div>
+                    <input type="text" id="nombre-jugador" maxlength="30" placeholder="Ej. Ana López" autocomplete="off" data-brawl-nav="inicio" data-desc="Escribe tu nombre con tu teclado o usa el teclado multitap Brawl debajo.">
+                  </div>
+
+                  <!-- TECLADO MULTITAP INSPIRADO EN GROUP / NAMES -->
+                  <div class="brawl-keypad" role="group" aria-label="Teclado multitap para registrar nombre">
+                    <div class="keypad-top-row">
+                      <div class="keypad-visor" aria-live="polite" aria-label="Nombre actual en visor">
+                        <span id="keypad-visor-text" class="visor-texto">Jugador/a</span>
+                        <span class="visor-cursor" aria-hidden="true"></span>
+                      </div>
+                      <button type="button" class="keypad-key keypad-key--backspace" data-key-action="backspace" aria-label="Borrar último carácter" data-brawl-nav="inicio" data-desc="Borra el último carácter ingresado en el nombre.">
+                        <svg viewBox="0 0 28 20" aria-hidden="true">
+                          <path d="M24 10H6M12 4l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                      </button>
+                    </div>
+
+                    <div class="keypad-grid" id="keypad-grid">
+                      <button type="button" class="keypad-key" data-chars="@()^:;-" data-brawl-nav="inicio" data-desc="Multitap símbolos: @ ( ) ^ : ; -">@()^:;</button>
+                      <button type="button" class="keypad-key" data-chars="ABCÁ" data-brawl-nav="inicio" data-desc="Multitap letras: A, B, C, Á">ABC</button>
+                      <button type="button" class="keypad-key" data-chars="DEFÉ" data-brawl-nav="inicio" data-desc="Multitap letras: D, E, F, É">DEF</button>
+                      <button type="button" class="keypad-key" data-chars="GHIÍ" data-brawl-nav="inicio" data-desc="Multitap letras: G, H, I, Í">GHI</button>
+                      <button type="button" class="keypad-key" data-chars="JKL" data-brawl-nav="inicio" data-desc="Multitap letras: J, K, L">JKL</button>
+                      <button type="button" class="keypad-key" data-chars="MNOÑÓ" data-brawl-nav="inicio" data-desc="Multitap letras: M, N, O, Ñ, Ó">MNO</button>
+                      <button type="button" class="keypad-key" data-chars="PQRS" data-brawl-nav="inicio" data-desc="Multitap letras: P, Q, R, S">PQRS</button>
+                      <button type="button" class="keypad-key" data-chars="TUVÚ" data-brawl-nav="inicio" data-desc="Multitap letras: T, U, V, Ú">TUV</button>
+                      <button type="button" class="keypad-key" data-chars="WXYZ" data-brawl-nav="inicio" data-desc="Multitap letras: W, X, Y, Z">WXYZ</button>
+                      <button type="button" class="keypad-key" data-chars="!?&%.," data-brawl-nav="inicio" data-desc="Multitap signos: ! ? & % . ,">!?&amp;%</button>
+                      <button type="button" class="keypad-key" data-chars=" ·/~" data-brawl-nav="inicio" data-desc="Inserta espacio o separador (·, /, ~)">·,./~</button>
+                      <button type="button" class="keypad-key keypad-key--cycle" data-key-action="case" aria-label="Alternar mayúsculas y minúsculas" data-brawl-nav="inicio" data-desc="Alterna entre mayúsculas y minúsculas para el teclado multitap.">
+                        <svg viewBox="0 0 28 24" aria-hidden="true">
+                          <path d="M6 10a8 8 0 0 1 14-3l2-2v6h-6l2-2a5 5 0 0 0-9 2" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                          <path d="M22 14a8 8 0 0 1-14 3l-2 2v-6h6l-2 2a5 5 0 0 0 9-2" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span class="case-tag" id="keypad-case-tag">Aa</span>
+                      </button>
+                    </div>
+
+                    <button type="button" class="keypad-ok-btn" id="keypad-ok-btn" data-brawl-nav="inicio" data-desc="Confirma el nombre en el visor y avanza al siguiente control.">
+                      OK!
+                    </button>
+                  </div>
+
+                  <!-- LISTA DE OPCIONES PARALELOGRAMO -->
+                  <div class="brawl-option-list" id="lista-config" role="group" aria-label="Ajustes y consentimiento de privacidad">
+                    <button type="button" class="brawl-row" id="row-privacidad" role="switch" aria-checked="false" data-brawl-nav="inicio" data-desc="Clic o Enter para aceptar el Aviso de Privacidad y los términos de uso (obligatorio).">
+                      <span class="row-inner">
+                        <span class="row-label">
+                          <svg class="row-ico" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 3l8 3.5V12c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V6.5z" fill="none" stroke="currentColor" stroke-width="2.3"/>
+                            <path d="M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
+                          </svg>
+                          <span>Privacidad</span>
+                        </span>
+                        <span class="row-value-wrap">
+                          <span class="row-arrow" aria-hidden="true">◀</span>
+                          <span class="row-capsule" id="val-privacidad">PENDIENTE</span>
+                        </span>
+                      </span>
+                    </button>
+
+                    <button type="button" class="brawl-row" id="row-tema" data-brawl-nav="inicio" data-desc="Cicla el tema visual entre Automático (sistema), Claro y Oscuro.">
+                      <span class="row-inner">
+                        <span class="row-label">
+                          <svg class="row-ico" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="2.3"/>
+                            <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                          </svg>
+                          <span>Tema visual</span>
+                        </span>
+                        <span class="row-value-wrap">
+                          <span class="row-arrow" aria-hidden="true">◀</span>
+                          <span class="row-capsule" id="val-tema">AUTO</span>
+                        </span>
+                      </span>
+                    </button>
+
+                    <button type="button" class="brawl-row" id="row-animaciones" data-brawl-nav="inicio" data-desc="Cicla las animaciones del menú entre Activas y Reducidas.">
+                      <span class="row-inner">
+                        <span class="row-label">
+                          <svg class="row-ico" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M4 12h4l3-7 4 14 3-7h2" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+                          </svg>
+                          <span>Movimiento</span>
+                        </span>
+                        <span class="row-value-wrap">
+                          <span class="row-arrow" aria-hidden="true">◀</span>
+                          <span class="row-capsule" id="val-animaciones">ACTIVO</span>
+                        </span>
+                      </span>
+                    </button>
+                  </div>
+
+                  <!-- CHECKBOX NATIVO SINCRONIZADO PARA COMPATIBILIDAD Y ACCESIBILIDAD -->
+                  <div class="checkbox-legal">
+                    <input type="checkbox" id="acepto-privacidad" required data-brawl-nav="inicio" data-desc="Marca esta casilla o pulsa la fila Privacidad para aceptar los términos.">
+                    <label for="acepto-privacidad">
+                      He leído y acepto el <a href="aviso-privacidad.html" target="_blank" rel="noopener noreferrer" data-desc="Abre el documento del Aviso de Privacidad en una nueva pestaña.">Aviso de Privacidad</a> y los términos de uso.
+                    </label>
+                  </div>
+                  <p class="error-legal" id="error-privacidad" role="alert" hidden>
+                    Debes aceptar el Aviso de Privacidad para continuar.
+                  </p>
+
+                  <!-- BOTÓN PRINCIPAL CÁPSULA INCLINADA -->
+                  <button type="submit" class="btn-primario brawl-capsule brawl-capsule--amber" id="btn-iniciar" data-brawl-nav="inicio" data-desc="Comienza las 4 misiones de ÉticaTIC Quest con tu perfil actual.">
+                    <span class="capsule-inner">
+                      <span class="capsule-icon" aria-hidden="true">
+                        <svg viewBox="0 0 32 32">
+                          <polygon points="11,7 25,16 11,25" fill="currentColor"/>
+                        </svg>
+                      </span>
+                      <span class="capsule-text">Iniciar juego</span>
+                    </span>
+                  </button>
+                </form>
+
+                <p class="nota-legal">
+                  Este juego no recaba datos sensibles. Los datos ingresados se almacenan solo en tu navegador (localStorage).
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <footer class="footer">
+            <p>© 2026 — Proyecto académico · Docente: Mtra. Iris Nayeli Corona Aceves</p>
+            <p>Licencia: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a></p>
+          </footer>
         </div>
-      </header>
+      </section>
 
-      <div class="barra-progreso">
-        <div class="progreso-fill" id="progreso-fill" style="width:0%"></div>
-      </div>
+      <!-- PANTALLA DE JUEGO -->
+      <section id="pantalla-juego" class="pantalla" aria-labelledby="mision-titulo">
+        <div class="contenedor-juego">
+          <header class="barra-superior brawl-hud">
+            <div class="info-unidad">
+              <span id="unidad-nombre">Unidad I</span>
+              <h2 id="mision-titulo">Misión 1</h2>
+            </div>
+            <div class="puntaje" aria-live="polite">
+              <span>Reputación ética:</span>
+              <strong id="puntaje">0</strong> <span class="puntaje-max">/ 100</span>
+            </div>
+          </header>
 
-      <div class="tarjeta-escenario">
-        <p class="etiqueta-contexto" id="etiqueta-contexto">Situación</p>
-        <p class="escenario-texto" id="escenario-texto"></p>
-      </div>
+          <div class="barra-progreso" role="progressbar" aria-label="Progreso de misiones" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progreso-bar">
+            <div class="progreso-fill" id="progreso-fill" style="width:0%"></div>
+          </div>
 
-      <div class="opciones" id="opciones"></div>
+          <article class="tarjeta-escenario brawl-panel">
+            <p class="etiqueta-contexto" id="etiqueta-contexto">Situación</p>
+            <p class="escenario-texto" id="escenario-texto"></p>
+          </article>
 
-      <div class="retroalimentacion" id="retroalimentacion" aria-live="polite">
-        <p id="retro-texto"></p>
-        <p id="retro-legal" class="retro-legal"></p>
-        <button class="btn-primario" id="btn-siguiente">Siguiente ➡️</button>
-      </div>
-    </div>
-  </section>
+          <div class="opciones" id="opciones" role="group" aria-label="Opciones de decisión ética"></div>
 
-  <!-- PANTALLA FINAL -->
-  <section id="pantalla-final" class="pantalla">
-    <div class="contenedor">
-      <div class="tarjeta-final">
-        <h2 id="final-titulo">¡Misión completada!</h2>
-        <p id="final-mensaje"></p>
-        <div class="resultado-final">
-          <span class="puntaje-grande" id="puntaje-final">0</span>
-          <span>/ 100 puntos de reputación ética</span>
+          <div class="retroalimentacion brawl-panel" id="retroalimentacion" aria-live="polite">
+            <p id="retro-texto"></p>
+            <p id="retro-legal" class="retro-legal"></p>
+            <button type="button" class="btn-primario brawl-capsule brawl-capsule--cyan" id="btn-siguiente" data-brawl-nav="juego" data-desc="Avanza a la siguiente situación o muestra tus resultados finales.">
+              <span class="capsule-inner">
+                <span class="capsule-text">Siguiente</span>
+                <span class="capsule-icon" aria-hidden="true">
+                  <svg viewBox="0 0 32 32">
+                    <path d="M8 16h14M16 9l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </span>
+            </button>
+          </div>
         </div>
-        <div class="desglose" id="desglose"></div>
-        <button class="btn-primario" id="btn-reiniciar">🔁 Jugar de nuevo</button>
-        <a href="index.html" class="btn-secundario">🏠 Volver al inicio</a>
+      </section>
+
+      <!-- PANTALLA FINAL -->
+      <section id="pantalla-final" class="pantalla" aria-labelledby="final-titulo">
+        <div class="contenedor">
+          <div class="tarjeta-final brawl-panel">
+            <div class="panel-banda-roja">
+              <h2 id="final-titulo">¡Misión completada!</h2>
+            </div>
+
+            <div class="final-hero">
+              <div class="resultado-final">
+                <span class="final-jugador-tag" id="final-jugador-tag">Jugador/a</span>
+                <div class="puntaje-caja">
+                  <span class="puntaje-grande" id="puntaje-final">0</span>
+                  <span class="puntaje-sufijo">/ 100 puntos de reputación ética</span>
+                </div>
+              </div>
+              <p id="final-mensaje" class="final-mensaje"></p>
+            </div>
+
+            <div class="desglose" id="desglose" aria-label="Desglose de resultados por unidad"></div>
+
+            <div class="final-acciones">
+              <button type="button" class="btn-primario brawl-capsule brawl-capsule--green" id="btn-reiniciar" data-brawl-nav="final" data-desc="Reinicia la partida desde la pantalla de inicio para mejorar tu puntuación.">
+                <span class="capsule-inner">
+                  <span class="capsule-icon" aria-hidden="true">
+                    <svg viewBox="0 0 32 32">
+                      <path d="M24 12a9 9 0 1 0 2 9M25 6v7h-7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </span>
+                  <span class="capsule-text">Jugar de nuevo</span>
+                </span>
+              </button>
+
+              <a href="index.html" class="btn-secundario brawl-tile brawl-tile--purple" id="btn-volver-inicio" data-brawl-nav="final" data-desc="Recarga la página principal de ÉticaTIC Quest.">
+                <span class="tile-art" aria-hidden="true">
+                  <svg viewBox="0 0 48 48">
+                    <path d="M8 23L24 10l16 13M14 21v17h20V21" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <span class="tile-label">Inicio</span>
+              </a>
+            </div>
+          </div>
+
+          <footer class="footer">
+            <p>Licencia CC BY-NC-SA 4.0 · Código fuente disponible</p>
+          </footer>
+        </div>
+      </section>
+    </main>
+
+    <!-- BARRA INFERIOR CON CAJA CREMA DE DESCRIPCIÓN -->
+    <footer class="brawl-bottombar" role="contentinfo">
+      <div class="brawl-bottom-wing brawl-bottom-wing--left" aria-hidden="true"></div>
+      <div class="brawl-desc-box" aria-live="polite">
+        <p id="brawl-desc-text">Explora las unidades, registra tu nombre y acepta la privacidad para iniciar.</p>
       </div>
-      <footer class="footer">
-        <p>Licencia CC BY-NC-SA 4.0 · Código fuente disponible</p>
-      </footer>
-    </div>
-  </section>
+      <div class="brawl-bottom-wing brawl-bottom-wing--right" aria-hidden="true"></div>
+    </footer>
+  </div>
 
   <script src="js/preguntas.js"></script>
   <script src="js/app.js"></script>
