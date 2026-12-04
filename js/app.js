@@ -11,6 +11,7 @@ const state = {
   temaIndex: 0, // 0: AUTO, 1: CLARO, 2: OSCURO
   animReduced: false,
   escArmado: false,
+  unidadFiltro: null, // null = todas las unidades; "Unidad I", "Unidad II", etc.
 };
 
 const TEMAS = [
@@ -53,6 +54,13 @@ const rowTema = $("#row-tema");
 const valTema = $("#val-tema");
 const rowAnimaciones = $("#row-animaciones");
 const valAnimaciones = $("#val-animaciones");
+
+// ---------- UTILIDAD: PREGUNTAS SEGÚN FILTRO DE UNIDAD ----------
+function preguntasActivas() {
+  return state.unidadFiltro
+    ? PREGUNTAS.filter((p) => p.unidad === state.unidadFiltro)
+    : PREGUNTAS;
+}
 
 // ---------- DESCRIPCIÓN CONTEXTUAL (CAJA CREMA) ----------
 function setDescripcion(texto) {
@@ -298,14 +306,38 @@ inputNombre.addEventListener("input", () => {
   syncVisorConInput();
 });
 
-// Unidades informativas (botones secundarios)
+// ---------- SELECCIÓN DE UNIDAD DESDE EL MENÚ ----------
+// Cada tile de unidad inicia el juego filtrado por esa unidad.
 $$(".unidades-preview .brawl-tile").forEach((tile) => {
   tile.addEventListener("click", () => {
-    setDescripcion(tile.dataset.desc);
+    const unidad = tile.dataset.unidad;
+    if (!unidad) {
+      // Sin unidad asignada: solo muestra descripción (comportamiento previo)
+      setDescripcion(tile.dataset.desc);
+      return;
+    }
+
+    // Verificar consentimiento de privacidad antes de iniciar
+    if (!checkPrivacidad.checked) {
+      errorPrivacidad.hidden = false;
+      setDescripcion("Debes aceptar el Aviso de Privacidad antes de iniciar una unidad.");
+      rowPrivacidad.focus();
+      return;
+    }
+
+    commitMultitap();
+    state.nombre = inputNombre.value.trim() || "Jugador/a";
+    state.unidadFiltro = unidad;
+    state.indice = 0;
+    state.puntaje = 0;
+    state.respuestas = [];
+
+    mostrarPantalla("juego");
+    renderPregunta();
   });
 });
 
-// ---------- INICIO DEL JUEGO ----------
+// ---------- INICIO DEL JUEGO (TODAS LAS UNIDADES) ----------
 $("#form-inicio").addEventListener("submit", (e) => {
   e.preventDefault();
   commitMultitap();
@@ -318,6 +350,7 @@ $("#form-inicio").addEventListener("submit", (e) => {
   }
 
   state.nombre = inputNombre.value.trim() || "Jugador/a";
+  state.unidadFiltro = null; // Jugar todas las unidades
   state.indice = 0;
   state.puntaje = 0;
   state.respuestas = [];
@@ -327,15 +360,17 @@ $("#form-inicio").addEventListener("submit", (e) => {
 
 // ---------- RENDER PREGUNTA ----------
 function renderPregunta() {
-  const p = PREGUNTAS[state.indice];
+  const lista = preguntasActivas();
+  const p = lista[state.indice];
+
   $("#unidad-nombre").textContent = p.unidad;
   $("#mision-titulo").textContent = p.mision;
   $("#etiqueta-contexto").textContent = p.contexto;
   $("#escenario-texto").textContent = p.escenario;
   $("#puntaje").textContent = state.puntaje;
-  screenTitle.textContent = `MISIÓN ${state.indice + 1} DE ${PREGUNTAS.length} · ${p.unidad.toUpperCase()}`;
+  screenTitle.textContent = `MISIÓN ${state.indice + 1} DE ${lista.length} · ${p.unidad.toUpperCase()}`;
 
-  const total = PREGUNTAS.length;
+  const total = lista.length;
   const progreso = Math.round((state.indice / total) * 100);
   $("#progreso-fill").style.width = progreso + "%";
   $("#progreso-bar").setAttribute("aria-valuenow", String(progreso));
@@ -409,7 +444,8 @@ function renderPregunta() {
 
 // ---------- SELECCIÓN DE OPCIÓN ----------
 function seleccionarOpcion(indiceElegido) {
-  const p = PREGUNTAS[state.indice];
+  const lista = preguntasActivas();
+  const p = lista[state.indice];
   const esCorrecta = indiceElegido === p.correcta;
   const puntosObtenidos = esCorrecta ? p.opciones[indiceElegido].puntos : 0;
 
@@ -451,7 +487,7 @@ function seleccionarOpcion(indiceElegido) {
 // ---------- SIGUIENTE ----------
 $("#btn-siguiente").addEventListener("click", () => {
   state.indice++;
-  if (state.indice < PREGUNTAS.length) {
+  if (state.indice < preguntasActivas().length) {
     renderPregunta();
     window.scrollTo({ top: 0, behavior: state.animReduced ? "auto" : "smooth" });
   } else {
@@ -489,7 +525,8 @@ function mostrarFinal() {
 
   const desglose = $("#desglose");
   desglose.innerHTML = "";
-  const unidades = [...new Set(PREGUNTAS.map((p) => p.unidad))];
+  const lista = preguntasActivas();
+  const unidades = [...new Set(lista.map((p) => p.unidad))];
   unidades.forEach((u) => {
     const items = state.respuestas.filter((r) => r.unidad === u);
     const correctas = items.filter((r) => r.correcta).length;
@@ -509,6 +546,7 @@ function volverAlInicio() {
   $("#form-inicio").reset();
   syncVisorConInput();
   sincronizarPrivacidad();
+  state.unidadFiltro = null;
   mostrarPantalla("inicio");
 }
 
